@@ -29,11 +29,11 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "com.openvision.rokid"
 ACTIVITY = "com.openvision.rokid/.MainActivity"
-DEFAULT_TAILNET_BASE = "http://jay.tail8dd874.ts.net:8765"
-DEFAULT_TAILNET_WS = "ws://jay.tail8dd874.ts.net:8765/ws"
+DEFAULT_TAILNET_BASE = "http://jetson.example.invalid:8765"
+DEFAULT_TAILNET_WS = "ws://jetson.example.invalid:8765/ws"
 DEFAULT_TUNNEL_BASE = "http://127.0.0.1:8765"
 DEFAULT_TUNNEL_WS = "ws://127.0.0.1:8765/ws"
-DEFAULT_SSH_TARGET = "jay@jay.tail8dd874.ts.net"
+DEFAULT_SSH_TARGET = "openvision@jetson.example.invalid"
 TUNNEL_PORTS = (8765, 8770, 8771)
 FINAL_MEDIA_STATUSES = {"ok", "timeout", "cancelled", "error"}
 

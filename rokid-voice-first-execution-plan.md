@@ -107,9 +107,9 @@ Base project:
 
 ### Giữ lại
 
-- [SurfaceVideoStreamPipeline.kt](RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/SurfaceVideoStreamPipeline.kt)
-- [VideoStreamTransport.kt](RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/transport/VideoStreamTransport.kt)
-- phần session/control nền trong [VideoStreamActivity.kt](RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/VideoStreamActivity.kt)
+- [SurfaceVideoStreamPipeline.kt](legacy_quarantine/2026-04-29/RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/SurfaceVideoStreamPipeline.kt)
+- [JetsonMediaStreamClient.kt](legacy_quarantine/2026-04-29/RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/transport/JetsonMediaStreamClient.kt)
+- phần session/control nền trong [VideoStreamActivity.kt](legacy_quarantine/2026-04-29/RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/VideoStreamActivity.kt)
 
 ### Cần tách mới
 
@@ -157,9 +157,9 @@ Base project:
 
 ### Giữ lại
 
-- [main.py](rokidjetson/backend_mvp/app/main.py)
+- [main.py](legacy_quarantine/2026-04-29/rokidjetson/backend_mvp/app/main.py)
   - nhưng sẽ cần tách nhỏ
-- [ai_runtime.py](rokidjetson/backend_mvp/app/ai_runtime.py)
+- [ai_runtime.py](legacy_quarantine/2026-04-29/rokidjetson/backend_mvp/app/ai_runtime.py)
   - giữ phần YOLO26 runtime và track stabilization
 
 ### Cần tách mới

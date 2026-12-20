@@ -9,7 +9,7 @@ are intentionally omitted.
 ## Host ADB
 
 ```text
-adb path: /opt/homebrew/bin/adb
+adb command: adb (on PATH)
 adb version: 37.0.0-14910828
 host: Darwin arm64
 ```

@@ -1093,7 +1093,7 @@ def render_deepstream_configs(
     labels = settings.labels_path or str(settings.runtime_dir / "yolo26" / "yolo26_labels.txt")
     engine = settings.engine_path or str(settings.runtime_dir / "yolo26" / "openvision_yolo26.engine")
     onnx = settings.onnx_path or str(settings.runtime_dir / "yolo26" / "openvision_yolo26.onnx")
-    custom_lib = settings.custom_lib_path or "/home/jay/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so"
+    custom_lib = settings.custom_lib_path or "/home/openvision/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so"
     mqtt_config = settings.mqtt_config_path or str(output_dir / "mqtt_openvision.txt")
     infer_config = output_dir / "config_infer_primary_yolo26.txt"
     app_config = output_dir / "deepstream_app_config.txt"
@@ -1611,9 +1611,9 @@ def load_deepstream_yolo26_worker_settings() -> DeepStreamYolo26WorkerSettings:
         infer_interval=_env_int("OPENVISION_DEEPSTREAM_YOLO26_INFER_INTERVAL", 0),
         tracker_enabled=_env_bool("OPENVISION_DEEPSTREAM_YOLO26_TRACKER_ENABLED", True),
         labels_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_LABELS_PATH") or str(runtime_dir / "yolo26" / "yolo26_labels.txt")),
-        onnx_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_ONNX_PATH") or "/home/jay/DeepStream-Yolo/yolo26s.onnx"),
+        onnx_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_ONNX_PATH") or "/home/openvision/DeepStream-Yolo/yolo26s.onnx"),
         engine_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_ENGINE_PATH") or str(runtime_dir / "yolo26" / "openvision_yolo26.engine")),
-        custom_lib_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_CUSTOM_LIB_PATH") or "/home/jay/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so"),
+        custom_lib_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_CUSTOM_LIB_PATH") or "/home/openvision/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so"),
         tracker_config_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_TRACKER_CONFIG_PATH") or "/opt/nvidia/deepstream/deepstream/samples/configs/deepstream-app/config_tracker_NvDCF_perf.yml"),
         mqtt_config_path=_clean_path(os.getenv("OPENVISION_DEEPSTREAM_YOLO26_MQTT_CONFIG_PATH")),
     )

@@ -4,10 +4,10 @@
 
 Backend plan nay dua tren may Jetson hien tai:
 
-- hostname: `jay`
+- hostname: `openvision`
 - OS: `Ubuntu 22.04.5 LTS`
 - LAN IP hien tai: `<jetson-lan-ip>`
-- user van hanh: `jay`
+- user van hanh: `openvision`
 - workspace AI hien tai: `/mnt/ssd/ai-security-ds`
 - SSD data root: `/mnt/ssd`
 

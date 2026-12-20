@@ -1,5 +1,7 @@
 # OpenVision Rokid V2 — Documentation Index
 
+> Historical V2 notes. See the [public implementation map](../implementation.md) for available code, separate components and limits. Plans below describe the original milestones.
+
 This directory defines the architecture and execution path for OpenVision Rokid V2.
 
 ## Required reading order for Codex

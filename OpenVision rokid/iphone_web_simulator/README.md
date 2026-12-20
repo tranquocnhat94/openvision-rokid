@@ -1,6 +1,6 @@
 # iPhone Web Harness
 
-The iPhone/browser harness accelerates backend, cloud, skill, and HUD iteration.
+The [browser client](../jetson/web_ui/static/simulator/) and [WebRTC bridge](../jetson/simulator_bridge/openvision_jetson/simulator_bridge.py) are in the Jetson tree. See [local setup](../../docs/setup.md). This folder describes the design.
 
 It should:
 

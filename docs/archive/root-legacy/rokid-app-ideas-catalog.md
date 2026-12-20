@@ -371,7 +371,7 @@ Mỗi app được ghi ngắn, tập trung vào:
 ### `Rokid-VideoCall`
 
 - Kiểu: `glasses/phone system`
-- Link: <https://github.com/njujiangxiang/Rokid-VideoCall>
+- Tham chiếu cũ `njujiangxiang/Rokid-VideoCall` hiện không truy cập được công khai (HTTP 404).
 - Chức năng: video call/WebRTC cho kính.
 - Đáng học vì:
   - phù hợp telepresence, remote support, collaboration
@@ -392,7 +392,7 @@ Mỗi app được ghi ngắn, tập trung vào:
 ### `RokidAppMaker / GazeMou`
 
 - Kiểu: `launcher / input tool`
-- Link: <https://github.com/KUPdriveouter/RokidAppMaker/releases/tag/v1.6.0>
+- Tham chiếu cũ `KUPdriveouter/RokidAppMaker/releases/tag/v1.6.0` hiện không truy cập được công khai (HTTP 404).
 - Chức năng: launcher, favorites, app drawer, head-gesture cursor.
 - Đáng học vì:
   - input/tooling layer cho kính rất đáng đầu tư

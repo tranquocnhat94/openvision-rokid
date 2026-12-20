@@ -1,5 +1,7 @@
 # OpenVision Rokid V2 — Codex Guidance Pack
 
+> Historical V2 notes. See the [public implementation map](docs/implementation.md) for available code, separate components and limits. Plans below describe the original milestones.
+
 This pack is a repo-level instruction system for keeping `openvision-rokid` aligned with the V2 direction.
 
 Copy these files into the root of the GitHub repo:

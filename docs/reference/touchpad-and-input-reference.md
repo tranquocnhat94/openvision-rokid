@@ -7,7 +7,7 @@ Canh bao quan trong:
 - File nay khong phai spec input chinh thuc da duoc xac nhan rieng cho `Rokid Glasses RV101`.
 - Nguon public chi tiet nhat hien co van la docs cua dong `Rokid Glass` cu.
 - Vi vay, file nay chi nen duoc dung nhu `legacy reference + field note`.
-- Neu can mot quyet dinh runtime cho `RV101`, uu tien hanh vi thiet bi that, log app, va [rokid-display-foundation.md](docs/reference/rokid-display-foundation.md).
+- Neu can mot quyet dinh runtime cho `RV101`, uu tien hanh vi thiet bi that, log app, va [rokid-display-foundation.md](rokid-display-foundation.md).
 
 Muc tieu file nay:
 

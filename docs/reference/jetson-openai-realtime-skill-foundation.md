@@ -139,13 +139,13 @@ When this mode is active:
 
 Backend foundation files:
 
-- [skills_runtime.py](rokidjetson/backend_mvp/app/skills_runtime.py)
-- [openai_realtime_skills.py](rokidjetson/backend_mvp/app/openai_realtime_skills.py)
-- [voice_runtime.py](rokidjetson/backend_mvp/app/voice_runtime.py)
+- [skills_runtime.py](../../legacy_quarantine/2026-04-29/rokidjetson/backend_mvp/app/skills_runtime.py)
+- [openai_realtime_skills.py](../../legacy_quarantine/2026-04-29/rokidjetson/backend_mvp/app/openai_realtime_skills.py)
+- [voice_runtime.py](../../legacy_quarantine/2026-04-29/rokidjetson/backend_mvp/app/voice_runtime.py)
 
 Config entry point:
 
-- [voice_settings.json](rokidjetson/backend_mvp/config/voice_settings.json)
+- `voice_settings.json` (private operator configuration, excluded from Git)
 
 ## Current limitation
 

@@ -1,5 +1,7 @@
 # 17 — Current Repo Inventory
 
+> Historical V2 notes. See the [public implementation map](../implementation.md) for available code, separate components and limits. Plans below describe the original milestones.
+
 Updated: 2026-04-25
 
 This inventory captures the current V2 repo shape so future Codex topics do not rediscover old paths or mistake legacy code for the product path.

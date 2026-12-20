@@ -58,8 +58,8 @@ Why this is the safest current assumption:
 
 Relevant local files:
 
-- [AndroidManifest.xml](RokidVideoStream/app/src/main/AndroidManifest.xml)
-- [VideoStreamActivity.kt](RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/VideoStreamActivity.kt)
+- [AndroidManifest.xml](../../legacy_quarantine/2026-04-29/RokidVideoStream/app/src/main/AndroidManifest.xml)
+- [VideoStreamActivity.kt](../../legacy_quarantine/2026-04-29/RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/VideoStreamActivity.kt)
 
 Important nuance:
 
@@ -90,11 +90,11 @@ Use this order when making future display decisions.
 ### 2. Medium confidence: current repo behavior and real device logs
 
 - local HUD protocol:
-  - [hud-scene-protocol.md](docs/reference/hud-scene-protocol.md)
+  - [hud-scene-protocol.md](hud-scene-protocol.md)
 - current glass UI notes:
-  - [official-glass-ui-notes.md](docs/reference/official-glass-ui-notes.md)
+  - [official-glass-ui-notes.md](official-glass-ui-notes.md)
 - current display heuristics:
-  - [display-experience-playbook.md](docs/reference/display-experience-playbook.md)
+  - [display-experience-playbook.md](display-experience-playbook.md)
 
 ### 3. Lower confidence but still useful: community implementation notes
 
@@ -342,7 +342,7 @@ This is acceptable for the current phase, but it is not the final form.
 
 Jetson constructs HUD scenes in:
 
-- [main.py](rokidjetson/backend_mvp/app/main.py)
+- [main.py](../../legacy_quarantine/2026-04-29/rokidjetson/backend_mvp/app/main.py)
 
 Relevant functions:
 
@@ -362,7 +362,7 @@ Jetson is the correct place to decide:
 
 The current renderer lives in:
 
-- [VideoStreamActivity.kt](RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/VideoStreamActivity.kt)
+- [VideoStreamActivity.kt](../../legacy_quarantine/2026-04-29/RokidVideoStream/app/src/main/java/com/example/cxrservicedemo/videostream/VideoStreamActivity.kt)
 
 Relevant behavior:
 
@@ -381,7 +381,7 @@ Important limitation:
 
 Jetson dashboard now includes a HUD mirror in:
 
-- [dashboard.js](rokidjetson/backend_mvp/app/static/dashboard.js)
+- [dashboard.js](../../legacy_quarantine/2026-04-29/rokidjetson/backend_mvp/app/static/dashboard.js)
 
 This is useful because it gives a near-real-time scene preview without wearing the glasses.
 
@@ -595,9 +595,9 @@ Official:
 
 Project-local:
 
-- [official-glass-ui-notes.md](docs/reference/official-glass-ui-notes.md)
-- [display-experience-playbook.md](docs/reference/display-experience-playbook.md)
-- [hud-scene-protocol.md](docs/reference/hud-scene-protocol.md)
+- [official-glass-ui-notes.md](official-glass-ui-notes.md)
+- [display-experience-playbook.md](display-experience-playbook.md)
+- [hud-scene-protocol.md](hud-scene-protocol.md)
 
 Community:
 

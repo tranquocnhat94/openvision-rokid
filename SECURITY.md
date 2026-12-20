@@ -1,21 +1,16 @@
-# Security Policy
+# Security policy
 
-OpenVision Glass is intended to be developed in public without exposing private deployment details.
+This research prototype has no release branch with guaranteed security updates. The public V2 code on `main` is the reference for reports. Legacy experiments are retained for study.
 
-## Do Not Commit
+## Report a concern privately
 
-- API keys, including OpenAI keys.
-- Tailscale hostnames, tailnet IPs, private LAN IPs, or real deployment URLs.
-- SSH keys, certificates, keystores, and service tokens.
-- Local backend config under `rokidjetson/backend_mvp/config/`.
-- Generated logs, runtime streams, build outputs, and local artifacts.
+Use **Report a vulnerability** on the repository's [Security page](https://github.com/tranquocnhat94/openvision-rokid/security) if available. If that option is missing, open an issue asking for a private reporting channel. Keep technical details private until the maintainer responds.
 
-Use environment variables or ignored local config files for deployment-specific values.
+Include the affected commit, component, impact and a minimal description using synthetic data. Never post credentials, logs, real endpoint names, screenshots of people, device identifiers, face vectors, contact records, audio or video. No response deadline is guaranteed.
 
-## Network Posture
+## Protect research data
 
-The Jetson backend is designed for trusted LAN/VPN access. Do not expose the backend directly to the public internet without authentication, TLS termination, rate limits, and a full security review.
-
-## Reporting
-
-If you find a security issue, please open a GitHub issue with a minimal description that does not include secrets. For sensitive details, contact the maintainer privately first.
+- Keep the service on loopback for development. Review the network, trust settings and access controls before using another machine. Deployment templates can listen on multiple interfaces. Avoid public exposure.
+- Keep API keys on the backend in restricted files outside version control. Never put them on glasses or in browser code. Revoke or rotate an exposed credential promptly. Removing it from a file leaves earlier Git revisions intact.
+- Obtain permission before recording or transmitting data. A conversation may use the microphone even while the camera is off. Cloud voice and optional visual verification can transfer data to external services.
+- Use synthetic fixtures. Treat previews, exports, session traces and identity databases as private even after automated redaction. Review local retention and remove unnecessary copies.

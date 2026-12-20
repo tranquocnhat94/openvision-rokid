@@ -5,8 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=jay
-WorkingDirectory=/home/jay/openvision-rokid-v2/jetson/agent
+User=openvision
+WorkingDirectory=/home/openvision/openvision-rokid-v2/jetson/agent
 Environment=OPENVISION_ENV=jetson
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=OPENVISION_REALTIME_MODEL=gpt-realtime-mini
@@ -27,7 +27,7 @@ Environment=OPENVISION_DEBUG_STT_VAD_FILTER=1
 Environment=OPENVISION_DEBUG_STT_MIN_AUDIO_MS=800
 Environment=OPENVISION_DEBUG_STT_MAX_AUDIO_MS=12000
 Environment="OPENVISION_DEBUG_STT_HOTWORDS=áo vàng, áo xanh, đếm người, tìm người, nghe được không"
-Environment=OPENAI_API_KEY_FILE=/home/jay/openvision-rokid-v2/ops/secrets/openai_api_key
+Environment=OPENAI_API_KEY_FILE=/home/openvision/openvision-rokid-v2/ops/secrets/openai_api_key
 Environment=OPENVISION_RV101_TCP_INGEST=1
 Environment=OPENVISION_RV101_BIND_HOST=0.0.0.0
 Environment=OPENVISION_RV101_ADVERTISED_HOST=
@@ -40,8 +40,8 @@ Environment=OPENVISION_RV101_H264_PREVIEW_MAX_WIDTH=640
 Environment=OPENVISION_RV101_H264_PREVIEW_JPEG_QUALITY=72
 Environment=OPENVISION_RV101_H264_PREVIEW_QUEUE_SIZE=16
 Environment=OPENVISION_RV101_H264_PREVIEW_DECODE_EVERY_SAMPLE=1
-EnvironmentFile=-/home/jay/openvision-rokid-v2/ops/openvision.env
-ExecStart=/home/jay/openvision-rokid-v2/.venv/bin/python -m uvicorn openvision_jetson.fastapi_app:app --host 0.0.0.0 --port 8765 --timeout-graceful-shutdown 3 --no-access-log
+EnvironmentFile=-/home/openvision/openvision-rokid-v2/ops/openvision.env
+ExecStart=/home/openvision/openvision-rokid-v2/.venv/bin/python -m uvicorn openvision_jetson.fastapi_app:app --host 0.0.0.0 --port 8765 --timeout-graceful-shutdown 3 --no-access-log
 Restart=on-failure
 RestartSec=2
 TimeoutStopSec=8
