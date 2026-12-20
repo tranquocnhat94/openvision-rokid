@@ -19,7 +19,7 @@ Security rules:
 Canonical Mini PC task:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Tranq\rokid_stt_probe\run\start_phowhisper_detached.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\rokid_stt_probe\run\start_phowhisper_detached.ps1"
 ```
 
 Keep only one scheduled task active: `OpenVisionPhoWhisper`.

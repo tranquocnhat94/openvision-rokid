@@ -1,6 +1,6 @@
 # OpenVision Rokid V2
 
-This folder is the active product foundation for OpenVision Rokid V2.
+This is the V2 research workspace. See the [public overview](../README.md), [setup](../docs/setup.md) and [implementation status](../docs/implementation.md). The following notes preserve the original design goals and milestone history.
 
 ```text
 Rokid = low-power microphone/camera/display terminal
@@ -36,7 +36,7 @@ The canonical docs are mirrored here, but root `docs/openvision/` is the main so
 - `docs/openvision/`: V2 guidance pack mirror.
 - `scripts/`: local checks and operational helpers.
 
-## Current Implementation
+## V2 implementation notes
 
 Implemented:
 
@@ -67,7 +67,7 @@ Implemented:
 - Face identity worker upscales small preview frames, tries orientation fallback for iPhone/Rokid portrait streams, reports face-size quality, and marks tiny faces as `low_quality_face` before posting face embeddings;
 - `needs_cloud` skill/tool results are rejected unless they include schema-valid `cloud_evidence_bundle`, `cloud_gateway`, and `cloud_result` objects;
 - optional OpenAI Responses visual verifier provider behind CloudGateway, with local preview refs converted to data URLs and structured `cloud_result.v1` validation;
-- clean RV101 Android client module with tailnet default endpoint, HUD/PTT, typed snapshot, real-device verified bounded burst_clip, and a non-promoted H.264 live_video adapter pending Jetson no-restart hardening;
+- [separate RV101 Android client](glasses/android_client/README.md) with historical snapshot, burst and live video integration notes. The V2 APK and Android source are separate.
 - RV101 product signoff harness for safe real-device app/backend checks over normal tailnet or USB/ADB tunnel routes;
 - DisplayCommand Jetson runtime adapter to HUD scene protocol;
 - skill manifest fields for media requirements, display capabilities, memory allowance, and cloud behavior;

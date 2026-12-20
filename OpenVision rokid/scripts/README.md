@@ -1,22 +1,16 @@
 # Scripts
 
-Utility scripts will live here.
+See [local setup](../../docs/setup.md) for the offline checks. Deployment and device scripts are optional research tools. The deployment helper uses `rsync --delete` and restarts services.
 
-Scripts should be small, explicit, and safe:
+The sample deployment uses the account `openvision` and a reserved example hostname. Set your own `JETSON_HOST`, `JETSON_USER` and `JETSON_PATH`. For the optional RV101 signoff, supply `--tailnet-base-url`, `--tailnet-ws-url` and `--ssh-target` as appropriate.
 
-- schema validation;
-- local dev startup;
-- redacted debug bundle export;
-- simulator certificate helper;
-- test runner.
-- Jetson-only secret directory preparation.
-- RV101 live-video no-restart scorecard.
-- RV101 product signoff harness.
-- session replay/scorecard export with retention.
-- iPhone-simulator backend readiness signoff while the glasses app is still in
-  parallel development.
-- OpenVision/Rokid YOLO26 TensorRT engine preparation under the separate
-  `runtime/yolo26/` path.
+## Local tools
+
+- [Check the backend](check_v2.sh) with syntax checks and unit tests.
+- [Start the local service](run_v2_local.sh) on loopback by default.
+- [Export or score a replay](export_session_replay.py) using a local file or a running service.
+
+## Deployment and device tools
 
 Avoid destructive device/service commands unless explicitly requested.
 
@@ -24,7 +18,7 @@ Avoid destructive device/service commands unless explicitly requested.
 
 `prepare_openvision_yolo26_engine.sh` builds the separate OpenVision/Rokid
 YOLO26 TensorRT engine with `trtexec`. It refuses Ring/security/surveillance
-paths and writes to `/home/jay/openvision-rokid-v2/runtime/yolo26/` by default.
+paths and writes to `/home/openvision/openvision-rokid-v2/runtime/yolo26/` by default.
 
 `deploy_to_jetson.sh` syncs the V2 workspace, bootstraps the Jetson venv,
 restarts `openvision-jetson.service`, then runs the iPhone-simulator backend
@@ -35,8 +29,8 @@ adapter ingress are broken.
 Typical Jetson deploy:
 
 ```bash
-JETSON_HOST=192.168.8.178 \
-JETSON_USER=jay \
+JETSON_HOST=jetson.example.invalid \
+JETSON_USER=openvision \
 bash scripts/deploy_to_jetson.sh
 ```
 
@@ -74,7 +68,7 @@ Typical Jetson backend readiness check:
 
 ```bash
 python3 scripts/score_iphone_backend_readiness.py \
-  --base-url http://192.168.8.178:8765
+  --base-url http://jetson.example.invalid:8765
 ```
 
 Add `--exercise-cloud-visual` only when intentionally testing the configured

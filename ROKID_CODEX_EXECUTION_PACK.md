@@ -1,5 +1,7 @@
 # Rokid Codex Execution Pack
 
+> Historical V2 notes. See the [public implementation map](docs/implementation.md) for available code, separate components and limits. Plans below describe the original milestones.
+
 Updated: 2026-04-29
 
 This is the active execution pack for future coding agents. It exists to keep OpenVision Rokid V2 from drifting back into v1-style bloat.

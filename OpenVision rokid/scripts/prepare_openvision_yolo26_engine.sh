@@ -6,7 +6,7 @@ set -euo pipefail
 # runtime tree by default.
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RUNTIME_DIR="${OPENVISION_RUNTIME_DIR:-/home/jay/openvision-rokid-v2/runtime}"
+RUNTIME_DIR="${OPENVISION_RUNTIME_DIR:-/home/openvision/openvision-rokid-v2/runtime}"
 YOLO_DIR="${OPENVISION_YOLO26_RUNTIME_DIR:-$RUNTIME_DIR/yolo26}"
 SOURCE_ONNX="${OPENVISION_YOLO26_SOURCE_ONNX:-}"
 ENGINE_PATH="${OPENVISION_DEEPSTREAM_YOLO26_ENGINE_PATH:-${OPENVISION_YOLO26_ENGINE_PATH:-$YOLO_DIR/openvision_yolo26.engine}}"
@@ -15,7 +15,7 @@ TRTEXEC="${OPENVISION_TRTEXEC:-/usr/src/tensorrt/bin/trtexec}"
 if [[ -z "$SOURCE_ONNX" ]]; then
   for candidate in \
     "$YOLO_DIR/openvision_yolo26.onnx" \
-    "/home/jay/DeepStream-Yolo/yolo26s.onnx"; do
+    "/home/openvision/DeepStream-Yolo/yolo26s.onnx"; do
     if [[ -f "$candidate" ]]; then
       SOURCE_ONNX="$candidate"
       break

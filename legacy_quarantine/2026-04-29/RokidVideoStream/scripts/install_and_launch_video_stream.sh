@@ -4,7 +4,7 @@ set -euo pipefail
 APP_ID="com.example.rokidvideostream"
 APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
 LAUNCH_ACTIVITY="com.example.cxrservicedemo.videostream.VideoStreamActivity"
-JETSON_HOST="${ROKID_JETSON_HOST:-192.168.1.100}"
+JETSON_HOST="${ROKID_JETSON_HOST:-jetson.example.invalid}"
 JETSON_CONTROL_PORT="${ROKID_JETSON_CONTROL_PORT:-9080}"
 
 if [[ ! -f "env.sh" ]]; then

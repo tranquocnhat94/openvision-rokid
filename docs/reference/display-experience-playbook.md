@@ -5,7 +5,7 @@ Canh bao quan trong:
 - File nay la `field playbook`, khong phai spec chinh thuc cua `Rokid Glasses RV101`.
 - No gom kinh nghiem thuc chien, tham khao tu project khac, va ca doi chieu cheo voi mot vai he HUD ngoai Rokid.
 - Dung file nay de rut `heuristic UI`, khong dung de xac dinh `hardware/runtime truth`.
-- Neu can mot quyet dinh cho `RV101`, uu tien [rokid-display-foundation.md](docs/reference/rokid-display-foundation.md) truoc.
+- Neu can mot quyet dinh cho `RV101`, uu tien [rokid-display-foundation.md](rokid-display-foundation.md) truoc.
 
 Tài liệu này tổng hợp kinh nghiệm thực chiến khi tối ưu UI realtime lyric cho kính Rokid, mục tiêu là tái sử dụng cho các phần mềm HUD khác (nhạc, teleprompter, subtitle, thông báo, v.v.).
 

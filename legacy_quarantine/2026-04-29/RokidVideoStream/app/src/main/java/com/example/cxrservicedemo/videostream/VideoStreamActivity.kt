@@ -1048,7 +1048,7 @@ class VideoStreamActivity : AppCompatActivity(), JetsonControlListener {
     companion object {
         private const val TAG = "VideoStreamActivity"
         private const val REQUEST_RUNTIME_PERMISSIONS = 3001
-        private const val DEFAULT_JETSON_HOST = "192.168.1.100"
+        private const val DEFAULT_JETSON_HOST = "jetson.example.invalid"
         private const val DEFAULT_CONTROL_PORT = 9080
         private const val DEFAULT_MODE = "standby"
         private const val STATUS_UPDATE_INTERVAL_MS = 300L

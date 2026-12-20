@@ -1,18 +1,20 @@
 # Jetson Deploy Notes
 
-Target Jetson:
+> Historical deployment reference. Start from the repository root. Adapt the sample user, paths and hosts before deployment. The sync script uses `rsync --delete` on the destination and can restart services. For local study use [the setup guide](../../docs/setup.md).
+
+Example target
 
 - host: `JETSON_LAN_IP`
-- user: `JETSON_USER`
-- deploy path: `/home/jay/openvision-rokid-v2`
+- user: `openvision`
+- deploy path: `/home/openvision/openvision-rokid-v2`
 
 Do not write the Jetson password or OpenAI key into this repo.
 
 ## Deploy
 
 ```bash
-cd "/Users/tranquocnhat/Documents/codex/rokid/OpenVision rokid"
-JETSON_HOST=JETSON_LAN_IP JETSON_USER=JETSON_USER bash scripts/deploy_to_jetson.sh
+cd "OpenVision rokid"
+JETSON_HOST=JETSON_LAN_IP JETSON_USER=openvision bash scripts/deploy_to_jetson.sh
 ```
 
 The deploy script preserves Jetson-local runtime state:
@@ -22,25 +24,23 @@ The deploy script preserves Jetson-local runtime state:
 - `ops/openvision.env`
 - `ops/secrets/`
 
-## Current v2 URLs
+## Example V2 URLs
 
 - LAN HTTP: `http://JETSON_LAN_IP:8765`
 - Tailnet HTTPS: `https://TAILNET_HOST:8443`
 - iPhone simulator: `https://TAILNET_HOST:8443/simulator/`
 - API docs: `https://TAILNET_HOST:8443/ops/api`
 
-Tailscale Serve is configured on Jetson with:
+The original setup used Tailscale Serve on a separate port.
 
 ```bash
 tailscale serve --bg --https 8443 8765
 ```
 
-The default Tailscale HTTPS root without port is not used by v2 because it was already pointing at another local service.
-
 ## Install systemd Service On Jetson
 
 ```bash
-sudo cp /home/jay/openvision-rokid-v2/ops/systemd/openvision-jetson.service /etc/systemd/system/
+sudo cp /home/openvision/openvision-rokid-v2/ops/systemd/openvision-jetson.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now openvision-jetson
 sudo systemctl status openvision-jetson --no-pager
@@ -55,7 +55,7 @@ available through `journalctl` and `/api/events`.
 v2 supports `OPENAI_API_KEY_FILE` so the key can stay in a Jetson-only file with restricted permissions.
 
 ```bash
-cd /home/jay/openvision-rokid-v2
+cd /home/openvision/openvision-rokid-v2
 bash scripts/prepare_jetson_secrets.sh
 bash scripts/prepare_jetson_secrets.sh --write-openai-key
 sudo systemctl restart openvision-jetson
@@ -121,7 +121,7 @@ overlay or MJPEG workaround.
 Install the DeepStream worker as an OpenVision/Rokid runtime:
 
 ```bash
-sudo cp /home/jay/openvision-rokid-v2/ops/systemd/openvision-deepstream-yolo26-worker.service /etc/systemd/system/
+sudo cp /home/openvision/openvision-rokid-v2/ops/systemd/openvision-deepstream-yolo26-worker.service /etc/systemd/system/
 sudo systemctl daemon-reload
 ```
 
@@ -131,10 +131,10 @@ Enable it from Jetson-local `ops/openvision.env`:
 OPENVISION_YOLO26_MODE=external_stream
 OPENVISION_DEEPSTREAM_YOLO26_WORKER_ENABLED=1
 OPENVISION_DEEPSTREAM_YOLO26_SOURCE=openvision_rv101_yolo26_deepstream
-OPENVISION_DEEPSTREAM_YOLO26_ENGINE_PATH=/home/jay/openvision-rokid-v2/runtime/yolo26/openvision_yolo26.engine
-OPENVISION_DEEPSTREAM_YOLO26_ONNX_PATH=/home/jay/DeepStream-Yolo/yolo26s.onnx
-OPENVISION_DEEPSTREAM_YOLO26_CUSTOM_LIB_PATH=/home/jay/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so
-OPENVISION_DEEPSTREAM_YOLO26_LABELS_PATH=/home/jay/openvision-rokid-v2/runtime/yolo26/yolo26_labels.txt
+OPENVISION_DEEPSTREAM_YOLO26_ENGINE_PATH=/home/openvision/openvision-rokid-v2/runtime/yolo26/openvision_yolo26.engine
+OPENVISION_DEEPSTREAM_YOLO26_ONNX_PATH=/home/openvision/DeepStream-Yolo/yolo26s.onnx
+OPENVISION_DEEPSTREAM_YOLO26_CUSTOM_LIB_PATH=/home/openvision/DeepStream-Yolo/nvdsinfer_custom_impl_Yolo/libnvdsinfer_custom_impl_Yolo.so
+OPENVISION_DEEPSTREAM_YOLO26_LABELS_PATH=/home/openvision/openvision-rokid-v2/runtime/yolo26/yolo26_labels.txt
 OPENVISION_DEEPSTREAM_YOLO26_RTSP_PORT=8785
 OPENVISION_DEEPSTREAM_YOLO26_ANNOTATED_RTSP_ENABLED=1
 OPENVISION_DEEPSTREAM_YOLO26_ANNOTATED_RTSP_PORT=8795
@@ -152,18 +152,18 @@ The service uses the normal OpenVision venv plus system GStreamer bindings via
 `/usr/lib/python3/dist-packages`, because DeepStream/RTSP integration needs
 NVIDIA's GStreamer Python bindings on Jetson. The generated DeepStream configs,
 engine output, and status live under
-`/home/jay/openvision-rokid-v2/runtime/deepstream_yolo26_openvision/`.
+`/home/openvision/openvision-rokid-v2/runtime/deepstream_yolo26_openvision/`.
 
 Build the OpenVision-specific TensorRT engine without touching Ring:
 
 ```bash
-cd /home/jay/openvision-rokid-v2
-OPENVISION_YOLO26_SOURCE_ONNX=/home/jay/DeepStream-Yolo/yolo26s.onnx \
+cd /home/openvision/openvision-rokid-v2
+OPENVISION_YOLO26_SOURCE_ONNX=/home/openvision/DeepStream-Yolo/yolo26s.onnx \
   ./scripts/prepare_openvision_yolo26_engine.sh
 ```
 
 The expected output is
-`/home/jay/openvision-rokid-v2/runtime/yolo26/openvision_yolo26.engine`.
+`/home/openvision/openvision-rokid-v2/runtime/yolo26/openvision_yolo26.engine`.
 Do not point this script or the worker at Ring/security model paths. The older
 preview-polling YOLO26 worker has been removed from the product tree; deploy
 still stops and removes any previously installed
@@ -185,9 +185,9 @@ installs the optional Python deps when `face_identity_requirements.txt` exists;
 keep the service disabled until model files also exist:
 
 ```bash
-mkdir -p /home/jay/openvision-rokid-v2/runtime/face
+mkdir -p /home/openvision/openvision-rokid-v2/runtime/face
 # place face_detection_yunet_2023mar.onnx and face_recognition_sface_2021dec.onnx here
-sudo cp /home/jay/openvision-rokid-v2/ops/systemd/openvision-face-identity-worker.service /etc/systemd/system/
+sudo cp /home/openvision/openvision-rokid-v2/ops/systemd/openvision-face-identity-worker.service /etc/systemd/system/
 sudo systemctl daemon-reload
 ```
 
@@ -196,8 +196,8 @@ Environment:
 ```bash
 OPENVISION_FACE_IDENTITY_MODE=external_stream
 OPENVISION_FACE_WORKER_ENABLED=1
-OPENVISION_FACE_WORKER_DETECTOR_MODEL=/home/jay/openvision-rokid-v2/runtime/face/face_detection_yunet_2023mar.onnx
-OPENVISION_FACE_WORKER_RECOGNIZER_MODEL=/home/jay/openvision-rokid-v2/runtime/face/face_recognition_sface_2021dec.onnx
+OPENVISION_FACE_WORKER_DETECTOR_MODEL=/home/openvision/openvision-rokid-v2/runtime/face/face_detection_yunet_2023mar.onnx
+OPENVISION_FACE_WORKER_RECOGNIZER_MODEL=/home/openvision/openvision-rokid-v2/runtime/face/face_recognition_sface_2021dec.onnx
 OPENVISION_FACE_WORKER_MAX_FPS=2
 OPENVISION_FACE_WORKER_DETECTION_TARGET_SIZE=1280
 OPENVISION_FACE_WORKER_MIN_IDENTITY_FACE_SIDE_PX=56
@@ -245,7 +245,7 @@ as `tìm Trâm trong đám đông`. The DB is user-managed and stored in the
 OpenVision runtime directory:
 
 ```bash
-OPENVISION_IDENTITY_DB_PATH=/home/jay/openvision-rokid-v2/runtime/identity/contacts.json
+OPENVISION_IDENTITY_DB_PATH=/home/openvision/openvision-rokid-v2/runtime/identity/contacts.json
 OPENVISION_IDENTITY_MIN_CONFIDENCE=0.86
 OPENVISION_IDENTITY_SFACE_MIN_CONFIDENCE=0.45
 OPENVISION_IDENTITY_MIN_FACE_SIDE_PX=56
@@ -292,9 +292,9 @@ runtime storage while keeping photos and thumbnails in Immich.
 Configure Jetson-local env:
 
 ```bash
-OPENVISION_PEOPLE_REGISTRY_DB_PATH=/home/jay/openvision-rokid-v2/runtime/people/people_registry.json
-OPENVISION_IMMICH_BASE_URL=http://192.168.8.105:2283
-OPENVISION_IMMICH_API_KEY_FILE=/home/jay/openvision-rokid-v2/ops/secrets/immich_api_key
+OPENVISION_PEOPLE_REGISTRY_DB_PATH=/home/openvision/openvision-rokid-v2/runtime/people/people_registry.json
+OPENVISION_IMMICH_BASE_URL=http://immich.example.invalid:2283
+OPENVISION_IMMICH_API_KEY_FILE=/home/openvision/openvision-rokid-v2/ops/secrets/immich_api_key
 OPENVISION_IMMICH_SYNC_TIMEOUT_S=8
 ```
 

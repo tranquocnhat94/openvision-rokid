@@ -59,7 +59,7 @@ Jetson tra:
   "resultThrottleMs": 150,
   "media": {
     "transport": "rtsp",
-    "url": "rtsp://192.168.1.10:8554/rokid/sess_123"
+    "url": "rtsp://jetson.example.invalid:8554/rokid/sess_123"
   }
 }
 ```

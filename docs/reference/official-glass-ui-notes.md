@@ -7,7 +7,7 @@ Canh bao quan trong:
 - File nay khong phai spec truc tiep cho `Rokid Glasses RV101`.
 - Day la note rut ra tu public docs cua dong `Rokid Glass / Glass 2` cu.
 - Tu nay ve sau, chi dung file nay nhu `nguyen ly hien thi/input tham khao` cho `RV101`.
-- Neu mot chi tiet trong file nay mau thuan voi hanh vi thiet bi that `RV101`, uu tien `RV101` va [rokid-display-foundation.md](docs/reference/rokid-display-foundation.md).
+- Neu mot chi tiet trong file nay mau thuan voi hanh vi thiet bi that `RV101`, uu tien `RV101` va [rokid-display-foundation.md](rokid-display-foundation.md).
 
 Nguon chinh:
 

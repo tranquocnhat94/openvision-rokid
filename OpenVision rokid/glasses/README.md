@@ -1,6 +1,6 @@
 # Glasses App
 
-The Rokid app is the canonical product client and must stay thin.
+This directory describes the client contract. The [V2 Android app](android_client/README.md) requires a separate checkout.
 
 For app-topic work, use `../../docs/openvision/27_ROKID_APP_CODEX_ROADMAP.md`
 as the alignment contract. The iPhone simulator and backend contracts are the

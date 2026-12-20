@@ -1,31 +1,11 @@
-# Android Client
+# RV101 Android client
 
-The RV101/Rokid Android app has been split out of the backend repo.
+The V2 client was split into a separate project named `openvision-rokid-glasses-app`. This folder contains integration notes only. It has no Gradle project or APK. The [legacy Android tree](../../../legacy_quarantine/2026-04-29/RokidVideoStream/) predates V2.
 
-Standalone app repo:
+See the [client contract](../../../docs/openvision/18_ROKID_APP_RUNTIME_CONTRACT.md), [backend schemas](../../shared/schemas/) and [browser simulator](../../jetson/web_ui/static/simulator/). If you have a separate checkout, point `OPENVISION_GLASS_APP_REPO` at its root for the optional [source check](../../jetson/tests/test_glasses_android_source.py).
 
-```text
-/Users/tranquocnhat/Documents/codex/openvision-rokid-glasses-app
-```
-
-Use that repository for app source, app docs, Gradle builds, APK install, and
-app-only progress updates. Keep this backend workspace focused on Jetson,
-shared contracts, simulator, skill/runtime, replay, and Ops Console work.
-
-The app repo contains its own:
-
-```text
-AGENTS.md
-README.md
-PROGRESS.md
-MEASURED_DECISIONS.md
-RELEASE_SIGNOFF.md
-docs/openvision/
-Gradle Android project
-```
-
-Backend signoff scripts remain in this repo. From the app repo, set:
+When the app and backend are sibling checkouts, the following command sets the backend path from the app directory.
 
 ```bash
-export OPENVISION_BACKEND_REPO=/Users/tranquocnhat/Documents/codex/rokid
+export OPENVISION_BACKEND_REPO="$(cd ../openvision-rokid && pwd)"
 ```

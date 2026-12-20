@@ -2,9 +2,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-JETSON_HOST="${JETSON_HOST:-openvision-jetson.local}"
-JETSON_USER="${JETSON_USER:-jay}"
-JETSON_PATH="${JETSON_PATH:-/home/jay/openvision-rokid-v2}"
+JETSON_HOST="${JETSON_HOST:-jetson.example.invalid}"
+JETSON_USER="${JETSON_USER:-openvision}"
+JETSON_PATH="${JETSON_PATH:-/home/openvision/openvision-rokid-v2}"
 JETSON_BASE_URL="${JETSON_BASE_URL:-http://$JETSON_HOST:8765}"
 OPENVISION_RESTART_SERVICE="${OPENVISION_RESTART_SERVICE:-1}"
 OPENVISION_SYNC_SYSTEMD="${OPENVISION_SYNC_SYSTEMD:-1}"
